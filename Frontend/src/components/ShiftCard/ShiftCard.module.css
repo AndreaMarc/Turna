@@ -1,0 +1,253 @@
+.card {
+  background: var(--background-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-xl);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--primary-accent) 0%, var(--secondary-accent) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  z-index: 0;
+}
+
+.card:hover::before {
+  opacity: 0.03;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-accent);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+  z-index: 1;
+}
+
+.role {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 var(--space-xs) 0;
+  letter-spacing: -0.01em;
+}
+
+.site {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.statusBadge {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid transparent;
+}
+
+.statusScheduled {
+  background: rgba(91, 134, 255, 0.15);
+  color: #5B86FF;
+  border-color: rgba(91, 134, 255, 0.3);
+}
+
+.statusInProgress {
+  background: rgba(255, 165, 2, 0.15);
+  color: var(--warning-color);
+  border-color: rgba(255, 165, 2, 0.3);
+}
+
+.statusCompleted {
+  background: rgba(61, 213, 152, 0.15);
+  color: var(--success-color);
+  border-color: rgba(61, 213, 152, 0.3);
+}
+
+.statusCancelled {
+  background: rgba(255, 71, 87, 0.15);
+  color: var(--danger-color);
+  border-color: rgba(255, 71, 87, 0.3);
+}
+
+.body {
+  margin-bottom: var(--space-lg);
+  position: relative;
+  z-index: 1;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-sm) 0;
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.infoRow:last-child {
+  border-bottom: none;
+}
+
+.label {
+  color: var(--text-tertiary);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.value {
+  color: var(--text-primary);
+  font-weight: 700;
+  text-align: right;
+}
+
+.notes {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  background: var(--background-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  position: relative;
+  z-index: 1;
+}
+
+.notes strong {
+  color: var(--primary-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.button {
+  flex: 1;
+  min-width: 120px;
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.button:hover::before {
+  opacity: 1;
+}
+
+.buttonPrimary {
+  background: linear-gradient(135deg, var(--primary-accent), var(--primary-dark));
+  color: var(--text-primary);
+  box-shadow: var(--shadow-accent);
+}
+
+.buttonPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-accent-strong);
+}
+
+.buttonSuccess {
+  background: var(--success-color);
+  color: var(--text-inverse);
+  box-shadow: 0 4px 12px var(--success-glow);
+}
+
+.buttonSuccess:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--success-glow);
+}
+
+.buttonWarning {
+  background: var(--warning-color);
+  color: var(--text-inverse);
+  box-shadow: 0 4px 12px var(--warning-glow);
+}
+
+.buttonWarning:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--warning-glow);
+}
+
+.buttonDanger {
+  background: var(--danger-color);
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px var(--danger-glow);
+}
+
+.buttonDanger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--danger-glow);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    padding: var(--space-lg);
+  }
+
+  .infoRow {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .value {
+    text-align: left;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .button {
+    width: 100%;
+    min-width: unset;
+  }
+}

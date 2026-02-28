@@ -1,0 +1,62 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Testing
+coverage
+.nyc_output
+
+# Capacitor
+ios/App/Pods
+ios/App/Podfile.lock
+ios/App/build
+ios/App/*.xcodeproj/xcuserdata
+ios/App/*.xcworkspace/xcuserdata
+ios/App/App/config.json
+android/.gradle
+android/build
+android/app/build
+android/.idea
+android/local.properties
+android/*.iml
+android/.cxx
+android/captures
+android/*.apk
+android/*.aab
+android/google-services.json
+
+# Capacitor generated files
+capacitor.config.json
+ios/App/App/capacitor.config.json
+android/app/src/main/assets/capacitor.config.json
+
+# Build artifacts
+*.keystore
+*.jks

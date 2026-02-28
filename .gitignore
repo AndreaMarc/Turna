@@ -1,0 +1,67 @@
+# Frontend (React/Node)
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.env
+Frontend/.env.local
+Frontend/.env.production
+Frontend/coverage/
+Frontend/.vite/
+Frontend/.cache/
+
+# Backend (.NET)
+Backend/bin/
+Backend/obj/
+Backend/.vs/
+Backend/*.user
+Backend/*.suo
+Backend/.idea/
+Backend/appsettings.Development.json
+Backend/appsettings.Production.json
+
+# Database
+Database/*.sql.backup
+Database/dumps/
+
+# Tests
+Tests/**/bin/
+Tests/**/obj/
+Tests/**/coverage/
+Tests/**/*.trx
+Tests/**/*.log
+
+# IDE
+.vscode/
+.vs/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+*.env
+
+# Build outputs
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# Temporary files
+*.tmp
+*.temp
+nul

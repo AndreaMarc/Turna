@@ -1,0 +1,1 @@
+export { EmergencyReports } from './EmergencyReports';

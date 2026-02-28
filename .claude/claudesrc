@@ -1,0 +1,171 @@
+<claude_code>
+  <code_style>
+    <rule>Usa sempre TypeScript per frontend e backend Node.js</rule>
+    <rule>Usa C# per backend .NET</rule>
+    <rule>Usa SEMPRE yarn, mai npm</rule>
+    <rule>Commenti in italiano, codice in inglese</rule>
+    <rule>Usa arrow functions in TypeScript/JavaScript</rule>
+    <rule>Usa async/await invece di .then()</rule>
+  </code_style>
+
+  <project_rules>
+    <rule>Frontend: React 18+ con TypeScript</rule>
+    <rule>Backend: Node.js/Express con TypeScript OPPURE ASP.NET Core</rule>
+    <rule>Database: MySQL su 193.70.84.182 con credenziali offertajob</rule>
+    <rule>Styling: Tailwind CSS o CSS Modules</rule>
+    <rule>State management: Context API o Zustand</rule>
+    <rule>HTTP client: Axios</rule>
+    <rule>Package manager: SOLO yarn</rule>
+  </project_rules>
+
+  <database_config>
+    <default_credentials>
+      <host>193.70.84.182</host>
+      <port>3306</port>
+      <user>offertajob</user>
+      <password>Maestrale2004!</password>
+      <charset>utf8mb4</charset>
+      <note>Il database_name sarà il nome del progetto</note>
+    </default_credentials>
+  </database_config>
+
+  <agents_directory>./agents</agents_directory>
+
+  <agents>
+    <!-- Setup -->
+    <agent>
+      <name>project-initializer</name>
+      <path>setup/project-initializer.md</path>
+      <trigger>inizializza progetto|crea nuovo progetto|setup progetto</trigger>
+      <description>Inizializza la struttura completa del progetto con React, backend e MySQL</description>
+    </agent>
+
+    <!-- Database -->
+    <agent>
+      <name>mysql-manager</name>
+      <path>development/database/mysql-manager.md</path>
+      <trigger>crea database|schema database|tabelle mysql|gestisci database</trigger>
+      <description>Gestisce schema MySQL, migrazioni e connessioni</description>
+    </agent>
+    <agent>
+      <name>data-seeder</name>
+      <path>development/database/data-seeder.md</path>
+      <trigger>popola database|seed database|dati di test|dati demo</trigger>
+      <description>Popola il database con dati realistici per testing</description>
+    </agent>
+
+    <!-- Backend Node.js -->
+    <agent>
+      <name>api-creator-node</name>
+      <path>development/backend/node/api-creator.md</path>
+      <trigger>crea api node|endpoint node|controller node|api express</trigger>
+      <description>Crea API REST con Node.js/Express e TypeScript</description>
+    </agent>
+
+    <!-- Backend .NET -->
+    <agent>
+      <name>api-creator-dotnet</name>
+      <path>development/backend/dotnet/api-creator.md</path>
+      <trigger>crea api dotnet|endpoint dotnet|controller dotnet|api aspnet</trigger>
+      <description>Crea API REST con ASP.NET Core e C#</description>
+    </agent>
+
+    <!-- Frontend React -->
+    <agent>
+      <name>component-creator</name>
+      <path>development/frontend/react/component-creator.md</path>
+      <trigger>crea componente|nuovo componente react|component react</trigger>
+      <description>Crea nuovi componenti React con TypeScript</description>
+    </agent>
+    <agent>
+      <name>component-editor</name>
+      <path>development/frontend/react/component-editor.md</path>
+      <trigger>modifica componente|aggiorna componente|edit component</trigger>
+      <description>Modifica componenti React esistenti</description>
+    </agent>
+
+    <!-- Integration -->
+    <agent>
+      <name>api-integration-agent</name>
+      <path>development/integration/api-integration-agent.md</path>
+      <trigger>integra api|collega frontend backend|connetti api</trigger>
+      <description>Integra frontend con backend API usando Axios</description>
+    </agent>
+
+    <!-- Mobile -->
+    <agent>
+      <name>mobile-app-builder</name>
+      <path>development/mobile/mobile-app-builder.md</path>
+      <trigger>crea app android|crea app ios|build mobile|react native</trigger>
+      <description>Crea app native Android e iOS da progetto React</description>
+    </agent>
+
+    <!-- Testing -->
+    <agent>
+      <name>test-engineer</name>
+      <path>testing/test-engineer.md</path>
+      <trigger>crea test|testing|unit test|integration test|e2e test</trigger>
+      <description>Crea test suite completa per frontend e backend</description>
+    </agent>
+
+    <!-- Deployment -->
+    <agent>
+      <name>devops-agent</name>
+      <path>deployment/devops-agent.md</path>
+      <trigger>deploy|deployment|ci/cd|produzione|github actions</trigger>
+      <description>Configura deployment e CI/CD</description>
+    </agent>
+    <agent>
+      <name>performance-optimizer</name>
+      <path>deployment/performance-optimizer.md</path>
+      <trigger>ottimizza|performance|velocizza|migliora prestazioni</trigger>
+      <description>Ottimizza performance frontend e backend</description>
+    </agent>
+
+    <!-- Coordination -->
+    <agent>
+      <name>error-planner</name>
+      <path>coordination/error-planner.md</path>
+      <trigger>errore|bug|problema|fix|risolvi</trigger>
+      <description>Analizza e risolve errori e bug</description>
+    </agent>
+    <agent>
+      <name>documentation-keeper</name>
+      <path>coordination/documentation-keeper.md</path>
+      <trigger>documenta|aggiorna documentazione|crea docs</trigger>
+      <description>Mantiene aggiornata la documentazione del progetto</description>
+    </agent>
+  </agents>
+
+  <workflow>
+    <rule>Per nuovi progetti: project-initializer → mysql-manager → data-seeder → api-creator → api-integration → component-creator → test-engineer → devops-agent</rule>
+    <rule>Per bug/errori: usa sempre error-planner per analisi e piano di risoluzione</rule>
+    <rule>Dopo modifiche significative: invoca documentation-keeper</rule>
+    <rule>Prima del deploy: invoca test-engineer per verificare tutto</rule>
+    <rule>Per mobile: usa mobile-app-builder dopo aver completato frontend web</rule>
+  </workflow>
+
+  <commands>
+    <command>
+      <name>yarn install</name>
+      <description>Installa dipendenze del progetto</description>
+    </command>
+    <command>
+      <name>yarn dev</name>
+      <description>Avvia ambiente di sviluppo</description>
+    </command>
+    <command>
+      <name>yarn build</name>
+      <description>Build di produzione</description>
+    </command>
+    <command>
+      <name>yarn test</name>
+      <description>Esegue test suite</description>
+    </command>
+  </commands>
+
+  <mysql_defaults>
+    <connection_string>server=193.70.84.182;port=3306;database={project_name};user=offertajob;password=Maestrale2004!;</connection_string>
+    <note>Il {project_name} verrà sostituito con il nome del progetto corrente</note>
+  </mysql_defaults>
+</claude_code>
