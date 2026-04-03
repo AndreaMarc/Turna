@@ -21,9 +21,10 @@ export const SitesOverview: React.FC = () => {
     try {
       const data = await siteStatusService.getAllSitesOverview();
       setSites(Array.isArray(data) ? data : []);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Error loading sites:', err);
-      setError(err.message || 'Errore nel caricamento delle sedi');
+      const message = err instanceof Error ? err.message : 'Errore nel caricamento delle sedi';
+      setError(message);
       setSites([]);
     } finally {
       setLoading(false);
@@ -58,8 +59,9 @@ export const SitesOverview: React.FC = () => {
       await loadSites();
       setNoteModal(null);
       setNote('');
-    } catch (err: any) {
-      setError(err.message || 'Errore nel cambio stato');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Errore nel cambio stato';
+      setError(message);
     } finally {
       setChangingStatus(null);
     }
@@ -98,20 +100,17 @@ export const SitesOverview: React.FC = () => {
       <div className={styles.header}>
         <h1>Panoramica Sedi</h1>
         <button className={styles.refreshButton} onClick={loadSites} title="Aggiorna">
-          🔄 Aggiorna
+          Aggiorna
         </button>
       </div>
 
       {error && (
-        <div className={styles.error}>
-          ❌ {error}
-        </div>
+        <div className={styles.error}>{error}</div>
       )}
 
       {/* Statistics */}
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>🏢</div>
           <div className={styles.statContent}>
             <div className={styles.statValue}>{sites.length}</div>
             <div className={styles.statLabel}>Totale Sedi</div>
@@ -119,7 +118,6 @@ export const SitesOverview: React.FC = () => {
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>✅</div>
           <div className={styles.statContent}>
             <div className={styles.statValue}>{getOpenSites()}</div>
             <div className={styles.statLabel}>Sedi Aperte</div>
@@ -127,7 +125,6 @@ export const SitesOverview: React.FC = () => {
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>👥</div>
           <div className={styles.statContent}>
             <div className={styles.statValue}>{getTotalActiveEmployees()}</div>
             <div className={styles.statLabel}>Dipendenti Attivi</div>
@@ -135,7 +132,6 @@ export const SitesOverview: React.FC = () => {
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>👨‍💼</div>
           <div className={styles.statContent}>
             <div className={styles.statValue}>{getTotalEmployees()}</div>
             <div className={styles.statLabel}>Totale Dipendenti</div>
@@ -143,7 +139,6 @@ export const SitesOverview: React.FC = () => {
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>✅</div>
           <div className={styles.statContent}>
             <div className={styles.statValue}>{getTotalPresentEmployees()}</div>
             <div className={styles.statLabel}>Presenti Ora</div>
@@ -161,32 +156,32 @@ export const SitesOverview: React.FC = () => {
             <div className={styles.siteHeader}>
               <h3>{site.siteName}</h3>
               <div className={`${styles.statusBadge} ${site.isOpen ? styles.badgeOpen : styles.badgeClosed}`}>
-                {site.isOpen ? '🟢 Aperta' : '🔴 Chiusa'}
+                {site.isOpen ? 'Aperta' : 'Chiusa'}
               </div>
             </div>
 
             <div className={styles.siteInfo}>
               <div className={styles.infoRow}>
-                <span className={styles.infoLabel}>📍 Indirizzo:</span>
+                <span className={styles.infoLabel}>Indirizzo:</span>
                 <span>{site.address}, {site.city}</span>
               </div>
 
               {site.managerName && (
                 <div className={styles.infoRow}>
-                  <span className={styles.infoLabel}>👤 Manager:</span>
+                  <span className={styles.infoLabel}>Manager:</span>
                   <span>{site.managerName}</span>
                 </div>
               )}
 
               <div className={styles.infoRow}>
-                <span className={styles.infoLabel}>👥 Dipendenti Attivi:</span>
+                <span className={styles.infoLabel}>Attivi:</span>
                 <span className={styles.activeCount}>
                   {site.activeEmployeesCount} / {site.totalEmployeesCount}
                 </span>
               </div>
 
               <div className={styles.infoRow}>
-                <span className={styles.infoLabel}>✅ Presenti Ora:</span>
+                <span className={styles.infoLabel}>Presenti:</span>
                 <span className={styles.activeCount}>
                   {site.presentEmployeesCount} / {site.scheduledEmployeesToday}
                 </span>
@@ -194,7 +189,7 @@ export const SitesOverview: React.FC = () => {
 
               {site.lastStatusChange && (
                 <div className={styles.infoRow}>
-                  <span className={styles.infoLabel}>🕒 Ultimo Cambio:</span>
+                  <span className={styles.infoLabel}>Ultimo cambio:</span>
                   <span className={styles.timestamp}>
                     {new Date(site.lastStatusChange).toLocaleString('it-IT')}
                     {site.changedByUserName && ` da ${site.changedByUserName}`}
@@ -227,8 +222,8 @@ export const SitesOverview: React.FC = () => {
                 {changingStatus === site.siteId
                   ? 'Elaborazione...'
                   : site.isOpen
-                  ? '🔒 Segna come Chiusa'
-                  : '🔓 Segna come Aperta'
+                  ? 'Chiudi Sede'
+                  : 'Apri Sede'
                 }
               </button>
             )}
@@ -238,7 +233,7 @@ export const SitesOverview: React.FC = () => {
 
       {sites.length === 0 && !loading && (
         <div className={styles.empty}>
-          <p>📭 Nessuna sede trovata</p>
+          <p>Nessuna sede trovata</p>
         </div>
       )}
 
@@ -248,7 +243,7 @@ export const SitesOverview: React.FC = () => {
           <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.modalHeader}>
               <h2>
-                {noteModal.isOpen ? '🔓 Apertura Sede' : '🔒 Chiusura Sede'}
+                {noteModal.isOpen ? 'Apertura Sede' : 'Chiusura Sede'}
               </h2>
               <button className={styles.closeButton} onClick={() => setNoteModal(null)}>
                 ✕

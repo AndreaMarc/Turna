@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { shiftService, siteService, userService } from '../../services';
-import { Shift, Site, User } from '../../types';
+import { Shift, Site, User, SiteFilter } from '../../types';
 import { MONTH_NAMES, DAY_NAMES, SHIFT_STATUS_COLORS, DEFAULT_PAGE_SIZE } from '../../constants';
 import { useDateFormatter } from '../../hooks';
 import styles from './Calendar.module.css';
@@ -67,8 +67,9 @@ export const Calendar: React.FC = () => {
 
       const response = await shiftService.getShifts(filter);
       setShifts(response.data);
-    } catch (err: any) {
-      setError(err.message || 'Errore nel caricamento dei turni');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Errore nel caricamento dei turni';
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -166,7 +167,7 @@ export const Calendar: React.FC = () => {
   useEffect(() => {
     const loadSites = async () => {
       try {
-        const filter: any = {
+        const filter: SiteFilter = {
           isActive: true,
           pageSize: 100,
         };
@@ -178,7 +179,7 @@ export const Calendar: React.FC = () => {
 
         const response = await siteService.getSites(filter);
         setSites(response.data);
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error('Errore nel caricamento delle sedi:', err);
       }
     };
@@ -193,7 +194,7 @@ export const Calendar: React.FC = () => {
   useEffect(() => {
     const loadEmployees = async () => {
       try {
-        const filter: any = {
+        const filter: { role: number; active: boolean; pageSize: number } = {
           role: 3, // Solo Employee
           active: true,
           pageSize: 100,
@@ -201,7 +202,7 @@ export const Calendar: React.FC = () => {
 
         const response = await userService.getUsers(filter);
         setEmployees(response.data);
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error('Errore nel caricamento dei dipendenti:', err);
       }
     };

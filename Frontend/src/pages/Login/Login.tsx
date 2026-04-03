@@ -20,8 +20,9 @@ export const Login: React.FC = () => {
     try {
       await login(email, password);
       navigate('/dashboard');
-    } catch (err: any) {
-      setError(err.message || 'Credenziali non valide');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Credenziali non valide';
+      setError(message);
     } finally {
       setIsLoading(false);
     }
@@ -31,7 +32,7 @@ export const Login: React.FC = () => {
     <div className={styles.container}>
       <div className={styles.loginBox}>
         <div className={styles.header}>
-          <h1>🔄 Turna</h1>
+          <h1>Turna</h1>
           <p>Sistema di Gestione Turni</p>
         </div>
 
@@ -40,7 +41,7 @@ export const Login: React.FC = () => {
 
           {error && (
             <div className={styles.error}>
-              <span>❌</span> {error}
+  {error}
             </div>
           )}
 

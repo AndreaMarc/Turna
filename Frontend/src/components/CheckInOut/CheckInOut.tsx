@@ -17,9 +17,10 @@ export const CheckInOut: React.FC = () => {
       setLoading(true);
       const data = await timeEntryService.getStatus();
       setStatus(data);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Error loading status:', err);
-      setError(err.response?.data?.message || 'Errore nel caricamento dello stato');
+      const message = err instanceof Error ? err.message : 'Errore nel caricamento dello stato';
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -58,8 +59,9 @@ export const CheckInOut: React.FC = () => {
       setNote('');
       setShowNoteInput(false);
       await loadStatus();
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Errore durante il check-in');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Errore durante il check-in';
+      setError(message);
     } finally {
       setProcessing(false);
     }
@@ -94,8 +96,9 @@ export const CheckInOut: React.FC = () => {
       setNote('');
       setShowNoteInput(false);
       await loadStatus();
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Errore durante il check-out');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Errore durante il check-out';
+      setError(message);
     } finally {
       setProcessing(false);
     }

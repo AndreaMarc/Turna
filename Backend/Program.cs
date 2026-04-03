@@ -30,6 +30,11 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ISiteService, SiteService>();
 builder.Services.AddScoped<IEmergencyReportService, EmergencyReportService>();
 builder.Services.AddScoped<ISiteStatusService, SiteStatusService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<ICustomerAuthService, CustomerAuthService>();
+builder.Services.AddScoped<IPointsService, PointsService>();
+builder.Services.AddScoped<IPrizeService, PrizeService>();
+builder.Services.AddScoped<ICompanyService, CompanyService>();
 
 // Configurazione JWT Authentication
 var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT Key non configurata");

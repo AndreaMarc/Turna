@@ -44,11 +44,8 @@
   background: var(--background-elevated);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-lg);
-  padding: var(--space-xl);
+  padding: var(--space-xl) var(--space-2xl);
   box-shadow: var(--shadow-md);
-  display: flex;
-  align-items: center;
-  gap: var(--space-lg);
   transition: all var(--transition-base);
   position: relative;
   overflow: hidden;
@@ -102,21 +99,7 @@
   }
 }
 
-.statIcon {
-  font-size: 3rem;
-  filter: grayscale(0.3);
-  transition: all var(--transition-base);
-  position: relative;
-  z-index: 1;
-}
-
-.statCard:hover .statIcon {
-  filter: grayscale(0);
-  transform: scale(1.1) rotate(-5deg);
-}
-
 .statInfo {
-  flex: 1;
   position: relative;
   z-index: 1;
 }
@@ -211,15 +194,6 @@
   transform: translateY(-2px);
 }
 
-.actionIcon {
-  font-size: 1.75rem;
-  transition: transform var(--transition-base);
-}
-
-.actionButton:hover .actionIcon {
-  transform: scale(1.15) rotate(-5deg);
-}
-
 .infoSection {
   background: var(--background-elevated);
   border: 1px solid var(--border-medium);
@@ -288,6 +262,138 @@
 
 .infoItem:not(:has(strong)) {
   font-weight: 500;
+}
+
+/* Sites Overview per Owner */
+.sitesOverview {
+  background: var(--background-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-2xl);
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards;
+}
+
+.sitesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xl);
+}
+
+.sitesHeader h2 {
+  color: var(--text-primary);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.manageSitesButton {
+  background: transparent;
+  color: var(--primary-accent);
+  border: 1px solid var(--primary-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-lg);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.manageSitesButton:hover {
+  background: var(--primary-accent);
+  color: var(--background-base);
+}
+
+.sitesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+.siteCard {
+  background: var(--background-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  transition: all var(--transition-base);
+}
+
+.siteCard:hover {
+  border-color: var(--primary-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.siteCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-sm);
+}
+
+.siteCardHeader h3 {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.siteCity {
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.siteManager {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: var(--space-md);
+}
+
+.siteStats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.siteStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-sm);
+  background: var(--background-elevated);
+  border-radius: var(--radius-sm);
+}
+
+.siteStatValue {
+  color: var(--primary-accent);
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-family: var(--font-display);
+}
+
+.siteStatLabel {
+  color: var(--text-tertiary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.siteActive {
+  margin-top: var(--space-md);
+  padding: var(--space-xs) var(--space-sm);
+  background: rgba(76, 175, 80, 0.1);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  border-radius: var(--radius-sm);
+  color: #4caf50;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
 }
 
 /* Responsive */

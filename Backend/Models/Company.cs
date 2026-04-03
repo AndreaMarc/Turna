@@ -39,6 +39,17 @@ public class Company
 
     public DateTime? SubscriptionExpiresAt { get; set; }
 
+    /// <summary>
+    /// Codice univoco dell'azienda per iscrizione clienti al programma fedelta' (es. "BAR-ROMA-01")
+    /// </summary>
+    [MaxLength(20)]
+    public string? TenantCode { get; set; }
+
+    /// <summary>
+    /// Se il programma fedelta' e' attivo per questa azienda
+    /// </summary>
+    public bool LoyaltyEnabled { get; set; } = false;
+
     public bool IsActive { get; set; } = true;
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

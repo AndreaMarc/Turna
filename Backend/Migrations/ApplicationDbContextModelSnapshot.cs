@@ -135,6 +135,9 @@ namespace Turna.Backend.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<bool>("LoyaltyEnabled")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(255)
@@ -149,6 +152,10 @@ namespace Turna.Backend.Migrations
                     b.Property<string>("SubscriptionPlan")
                         .IsRequired()
                         .HasColumnType("varchar(255)");
+
+                    b.Property<string>("TenantCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
 
                     b.Property<string>("Type")
                         .IsRequired()
@@ -165,9 +172,99 @@ namespace Turna.Backend.Migrations
 
                     b.HasIndex("OwnerId");
 
+                    b.HasIndex("TenantCode")
+                        .IsUnique();
+
                     b.HasIndex("SubscriptionPlan", "SubscriptionExpiresAt");
 
                     b.ToTable("Companies");
+                });
+
+            modelBuilder.Entity("Turna.Backend.Models.Customer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("LastLoginAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("Customers");
+                });
+
+            modelBuilder.Entity("Turna.Backend.Models.CustomerLoyalty", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("LoyaltyCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<int>("PointsBalance")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId", "LoyaltyCode")
+                        .IsUnique();
+
+                    b.HasIndex("CustomerId", "CompanyId")
+                        .IsUnique();
+
+                    b.ToTable("CustomerLoyalties");
                 });
 
             modelBuilder.Entity("Turna.Backend.Models.EmergencyReport", b =>
@@ -286,6 +383,144 @@ namespace Turna.Backend.Migrations
                     b.HasIndex("UserId", "IsRead");
 
                     b.ToTable("Notifications");
+                });
+
+            modelBuilder.Entity("Turna.Backend.Models.PointsTransaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("CustomerLoyaltyId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("PrizeRedemptionId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ProcessedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SiteId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("CustomerLoyaltyId");
+
+                    b.HasIndex("PrizeRedemptionId")
+                        .IsUnique();
+
+                    b.HasIndex("ProcessedByUserId");
+
+                    b.HasIndex("SiteId");
+
+                    b.ToTable("PointsTransactions");
+                });
+
+            modelBuilder.Entity("Turna.Backend.Models.Prize", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("PointsCost")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId", "IsActive");
+
+                    b.ToTable("Prizes");
+                });
+
+            modelBuilder.Entity("Turna.Backend.Models.PrizeRedemption", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("CustomerLoyaltyId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PointsSpent")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PrizeId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ProcessedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SiteId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("CustomerLoyaltyId");
+
+                    b.HasIndex("PrizeId");
+
+                    b.HasIndex("ProcessedByUserId");
+
+                    b.HasIndex("SiteId");
+
+                    b.ToTable("PrizeRedemptions");
                 });
 
             modelBuilder.Entity("Turna.Backend.Models.Shift", b =>
@@ -682,6 +917,25 @@ namespace Turna.Backend.Migrations
                     b.Navigation("Owner");
                 });
 
+            modelBuilder.Entity("Turna.Backend.Models.CustomerLoyalty", b =>
+                {
+                    b.HasOne("Turna.Backend.Models.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Turna.Backend.Models.Customer", "Customer")
+                        .WithMany("LoyaltyCards")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+
+                    b.Navigation("Customer");
+                });
+
             modelBuilder.Entity("Turna.Backend.Models.EmergencyReport", b =>
                 {
                     b.HasOne("Turna.Backend.Models.Shift", "RelatedShift")
@@ -724,6 +978,82 @@ namespace Turna.Backend.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Turna.Backend.Models.PointsTransaction", b =>
+                {
+                    b.HasOne("Turna.Backend.Models.CustomerLoyalty", "CustomerLoyalty")
+                        .WithMany("Transactions")
+                        .HasForeignKey("CustomerLoyaltyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Turna.Backend.Models.PrizeRedemption", "PrizeRedemption")
+                        .WithOne("Transaction")
+                        .HasForeignKey("Turna.Backend.Models.PointsTransaction", "PrizeRedemptionId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Turna.Backend.Models.User", "ProcessedByUser")
+                        .WithMany()
+                        .HasForeignKey("ProcessedByUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Turna.Backend.Models.Site", "Site")
+                        .WithMany()
+                        .HasForeignKey("SiteId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("CustomerLoyalty");
+
+                    b.Navigation("PrizeRedemption");
+
+                    b.Navigation("ProcessedByUser");
+
+                    b.Navigation("Site");
+                });
+
+            modelBuilder.Entity("Turna.Backend.Models.Prize", b =>
+                {
+                    b.HasOne("Turna.Backend.Models.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Turna.Backend.Models.PrizeRedemption", b =>
+                {
+                    b.HasOne("Turna.Backend.Models.CustomerLoyalty", "CustomerLoyalty")
+                        .WithMany("Redemptions")
+                        .HasForeignKey("CustomerLoyaltyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Turna.Backend.Models.Prize", "Prize")
+                        .WithMany("Redemptions")
+                        .HasForeignKey("PrizeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Turna.Backend.Models.User", "ProcessedByUser")
+                        .WithMany()
+                        .HasForeignKey("ProcessedByUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Turna.Backend.Models.Site", "Site")
+                        .WithMany()
+                        .HasForeignKey("SiteId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("CustomerLoyalty");
+
+                    b.Navigation("Prize");
+
+                    b.Navigation("ProcessedByUser");
+
+                    b.Navigation("Site");
                 });
 
             modelBuilder.Entity("Turna.Backend.Models.Shift", b =>
@@ -895,6 +1225,28 @@ namespace Turna.Backend.Migrations
                     b.Navigation("Employees");
 
                     b.Navigation("Sites");
+                });
+
+            modelBuilder.Entity("Turna.Backend.Models.Customer", b =>
+                {
+                    b.Navigation("LoyaltyCards");
+                });
+
+            modelBuilder.Entity("Turna.Backend.Models.CustomerLoyalty", b =>
+                {
+                    b.Navigation("Redemptions");
+
+                    b.Navigation("Transactions");
+                });
+
+            modelBuilder.Entity("Turna.Backend.Models.Prize", b =>
+                {
+                    b.Navigation("Redemptions");
+                });
+
+            modelBuilder.Entity("Turna.Backend.Models.PrizeRedemption", b =>
+                {
+                    b.Navigation("Transaction");
                 });
 
             modelBuilder.Entity("Turna.Backend.Models.Shift", b =>

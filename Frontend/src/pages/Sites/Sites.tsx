@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { siteService, userService } from '../../services';
-import { Site, User, UserRole } from '../../types';
+import { Site, User } from '../../types';
 import { DEFAULT_PAGE_SIZE, USER_ROLES } from '../../constants';
 import { usePagination } from '../../hooks';
 import { OpeningHoursEditor } from '../../components/OpeningHoursEditor';
+import { toast } from '../../components/Toast';
 import styles from './Sites.module.css';
 
 export const Sites: React.FC = () => {
@@ -44,7 +45,7 @@ export const Sites: React.FC = () => {
         pageSize: 100,
       });
       setManagers(response.data);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Errore nel caricamento dei manager:', err);
     }
   }, [currentUser?.companyId]);
@@ -78,8 +79,9 @@ export const Sites: React.FC = () => {
       const response = await siteService.getSites(filter);
       setSites(response.data);
       setTotalPages(response.totalPages);
-    } catch (err: any) {
-      setError(err.message || 'Errore nel caricamento delle sedi');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Errore nel caricamento delle sedi';
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -164,7 +166,7 @@ export const Sites: React.FC = () => {
             managerId: formData.managerId || undefined,
             openingHours: formData.openingHours || undefined,
           });
-          alert('Sede aggiornata con successo!');
+          toast.success('Sede aggiornata con successo!');
         } else {
           // Create
           await siteService.createSite({
@@ -177,12 +179,13 @@ export const Sites: React.FC = () => {
             managerId: formData.managerId || undefined,
             openingHours: formData.openingHours || undefined,
           });
-          alert('Sede creata con successo!');
+          toast.success('Sede creata con successo!');
         }
         closeModal();
         loadSites();
-      } catch (err: any) {
-        setError(err.message || 'Errore nel salvataggio della sede');
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Errore nel salvataggio della sede';
+        setError(message);
       }
     },
     [editingSite, formData, closeModal, loadSites]
@@ -197,10 +200,11 @@ export const Sites: React.FC = () => {
 
       try {
         await siteService.deactivateSite(id);
-        alert('Sede disattivata con successo');
+        toast.success('Sede disattivata con successo');
         loadSites();
-      } catch (err: any) {
-        alert(err.message || 'Errore nella disattivazione della sede');
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Errore nella disattivazione della sede';
+        toast.error(message);
       }
     },
     [loadSites]

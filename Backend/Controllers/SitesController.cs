@@ -127,7 +127,7 @@ public class SitesController : ControllerBase
                     Message = "Sede creata con successo"
                 });
         }
-        catch (UnauthorizedException ex)
+        catch (UnauthorizedException)
         {
             return Forbid();
         }
@@ -190,7 +190,7 @@ public class SitesController : ControllerBase
                 Message = "Sede aggiornata con successo"
             });
         }
-        catch (UnauthorizedException ex)
+        catch (UnauthorizedException)
         {
             return Forbid();
         }
@@ -238,7 +238,7 @@ public class SitesController : ControllerBase
 
             return NoContent();
         }
-        catch (UnauthorizedException ex)
+        catch (UnauthorizedException)
         {
             return Forbid();
         }

@@ -8,6 +8,13 @@ Frontend/coverage/
 Frontend/.vite/
 Frontend/.cache/
 
+# Frontend Loyalty (React/Node)
+Frontend-Loyalty/node_modules/
+Frontend-Loyalty/dist/
+Frontend-Loyalty/.env
+Frontend-Loyalty/.env.local
+Frontend-Loyalty/.vite/
+
 # Backend (.NET)
 Backend/bin/
 Backend/obj/

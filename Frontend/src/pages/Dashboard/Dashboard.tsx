@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { dashboardService } from '../../services';
+import type { DashboardStats, SiteDashboard } from '../../services/dashboard.service';
 import { CheckInOut } from '../../components/CheckInOut/CheckInOut';
 import { USER_ROLES } from '../../constants';
 import styles from './Dashboard.module.css';
@@ -8,11 +10,35 @@ import styles from './Dashboard.module.css';
 export const Dashboard: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [sites, setSites] = useState<SiteDashboard[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadDashboard = async () => {
+      try {
+        const statsResponse = await dashboardService.getStats();
+        setStats(statsResponse);
+
+        // Per Owner/SuperAdmin carica anche dati per sede
+        if (user && user.role <= USER_ROLES.OWNER) {
+          const companyResponse = await dashboardService.getCompanyDashboard();
+          setSites(companyResponse.sites);
+        }
+      } catch (err) {
+        console.error('Errore caricamento dashboard:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadDashboard();
+  }, [user]);
 
   const getRoleDescription = () => {
     switch (user?.role) {
       case 0:
-        return 'Hai accesso completo a tutte le funzionalità del sistema';
+        return 'Hai accesso completo a tutte le funzionalita\u0300 del sistema';
       case 1:
         return 'Puoi gestire la tua azienda, le sedi e i dipendenti';
       case 2:
@@ -33,34 +59,38 @@ export const Dashboard: React.FC = () => {
 
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>📅</div>
           <div className={styles.statInfo}>
             <h3>Turni Oggi</h3>
-            <p className={styles.statValue}>0</p>
+            <p className={styles.statValue}>
+              {loading ? '...' : stats?.shiftsToday ?? 0}
+            </p>
           </div>
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>⏰</div>
           <div className={styles.statInfo}>
-            <h3>Ore Lavorate</h3>
-            <p className={styles.statValue}>0h</p>
+            <h3>Ore Lavorate (Mese)</h3>
+            <p className={styles.statValue}>
+              {loading ? '...' : `${stats?.hoursWorkedThisMonth ?? 0}h`}
+            </p>
           </div>
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>📝</div>
           <div className={styles.statInfo}>
             <h3>Richieste Pendenti</h3>
-            <p className={styles.statValue}>0</p>
+            <p className={styles.statValue}>
+              {loading ? '...' : stats?.pendingRequests ?? 0}
+            </p>
           </div>
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>🔔</div>
           <div className={styles.statInfo}>
             <h3>Notifiche</h3>
-            <p className={styles.statValue}>0</p>
+            <p className={styles.statValue}>
+              {loading ? '...' : stats?.unreadNotifications ?? 0}
+            </p>
           </div>
         </div>
       </div>
@@ -72,30 +102,77 @@ export const Dashboard: React.FC = () => {
         </div>
       )}
 
+      {/* Panoramica sedi per Owner/SuperAdmin */}
+      {user && user.role <= USER_ROLES.OWNER && sites.length > 0 && (
+        <div className={styles.sitesOverview}>
+          <div className={styles.sitesHeader}>
+            <h2>Panoramica Sedi</h2>
+            <button
+              className={styles.manageSitesButton}
+              onClick={() => navigate('/sites')}
+            >
+              Gestisci Sedi
+            </button>
+          </div>
+          <div className={styles.sitesGrid}>
+            {sites.map((site) => (
+              <div key={site.siteId} className={styles.siteCard}>
+                <div className={styles.siteCardHeader}>
+                  <h3>{site.siteName}</h3>
+                  <span className={styles.siteCity}>{site.city}</span>
+                </div>
+                {site.managerName && (
+                  <p className={styles.siteManager}>Manager: {site.managerName}</p>
+                )}
+                <div className={styles.siteStats}>
+                  <div className={styles.siteStat}>
+                    <span className={styles.siteStatValue}>{site.shiftsToday}</span>
+                    <span className={styles.siteStatLabel}>Turni oggi</span>
+                  </div>
+                  <div className={styles.siteStat}>
+                    <span className={styles.siteStatValue}>{site.activeEmployees}</span>
+                    <span className={styles.siteStatLabel}>Dipendenti</span>
+                  </div>
+                  <div className={styles.siteStat}>
+                    <span className={styles.siteStatValue}>{site.pendingRequests}</span>
+                    <span className={styles.siteStatLabel}>Richieste</span>
+                  </div>
+                  <div className={styles.siteStat}>
+                    <span className={styles.siteStatValue}>{site.hoursWorkedThisMonth}h</span>
+                    <span className={styles.siteStatLabel}>Ore mese</span>
+                  </div>
+                </div>
+                {site.shiftsInProgress > 0 && (
+                  <div className={styles.siteActive}>
+                    {site.shiftsInProgress} turni in corso
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className={styles.quickActions}>
         <h2>Azioni Rapide</h2>
         <div className={styles.actionsGrid}>
           <button className={styles.actionButton} onClick={() => navigate('/shifts')}>
-            <span className={styles.actionIcon}>📅</span>
-            <span>Visualizza Turni</span>
+            Visualizza Turni
           </button>
 
           {user && user.role === USER_ROLES.EMPLOYEE && (
             <button className={styles.actionButton} onClick={() => navigate('/requests')}>
-              <span className={styles.actionIcon}>✉️</span>
-              <span>Nuova Richiesta</span>
+              Nuova Richiesta
             </button>
           )}
 
           {user && user.role <= USER_ROLES.MANAGER && (
             <>
               <button className={styles.actionButton} onClick={() => navigate('/shifts')}>
-                <span className={styles.actionIcon}>➕</span>
-                <span>Crea Turno</span>
+                Crea Turno
               </button>
               <button className={styles.actionButton} onClick={() => navigate('/users')}>
-                <span className={styles.actionIcon}>👥</span>
-                <span>Gestisci Utenti</span>
+                Gestisci Utenti
               </button>
             </>
           )}

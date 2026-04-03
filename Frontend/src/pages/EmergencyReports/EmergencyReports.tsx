@@ -13,6 +13,7 @@ import {
   getEmergencyPriorityColor,
   getEmergencyStatusColor,
 } from '../../types';
+import { toast } from '../../components/Toast';
 import styles from './EmergencyReports.module.css';
 
 export const EmergencyReports: React.FC = () => {
@@ -49,8 +50,9 @@ export const EmergencyReports: React.FC = () => {
       });
       setReports(response.data);
       setError(null);
-    } catch (err: any) {
-      setError(err.message || 'Errore nel caricamento delle segnalazioni');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Errore nel caricamento delle segnalazioni';
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -69,9 +71,10 @@ export const EmergencyReports: React.FC = () => {
         priority: EmergencyPriority.Medium,
       });
       loadReports();
-      alert('Segnalazione creata con successo!');
-    } catch (err: any) {
-      alert(err.message || 'Errore nella creazione della segnalazione');
+      toast.success('Segnalazione creata con successo!');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Errore nella creazione della segnalazione';
+      toast.error(message);
     }
   };
 
@@ -84,9 +87,10 @@ export const EmergencyReports: React.FC = () => {
         responseNotes: '',
       });
       loadReports();
-      alert('Stato aggiornato con successo!');
-    } catch (err: any) {
-      alert(err.message || 'Errore nell\'aggiornamento dello stato');
+      toast.success('Stato aggiornato con successo!');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Errore nell\'aggiornamento dello stato';
+      toast.error(message);
     }
   };
 

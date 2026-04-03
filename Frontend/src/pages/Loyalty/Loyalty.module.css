@@ -1,0 +1,237 @@
+.loyalty {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header h1 {
+  color: var(--text-primary);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: var(--space-2xl);
+}
+
+/* Search */
+.searchSection {
+  background: var(--background-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+}
+
+.searchHint {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-lg);
+  font-size: 0.95rem;
+}
+
+.searchRow {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.searchInput {
+  flex: 1;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--background-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
+}
+
+.searchBtn {
+  padding: var(--space-md) var(--space-2xl);
+  background: linear-gradient(135deg, var(--primary-accent), var(--primary-dark));
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.searchBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-accent);
+}
+
+.searchBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Customer */
+.customerSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.customerCard {
+  background: var(--background-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.customerInfo h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+
+.customerEmail {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.customerCode {
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  margin-top: var(--space-xs);
+}
+
+.customerBalance {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-lg);
+  background: var(--background-card);
+  border-radius: var(--radius-lg);
+  min-width: 120px;
+}
+
+.balanceLabel {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  font-weight: 700;
+}
+
+.balanceValue {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Points Form */
+.pointsForm {
+  background: var(--background-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+}
+
+.formRow {
+  display: flex;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.formGroup label {
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary-accent);
+}
+
+.pointsActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.assignBtn, .deductBtn {
+  padding: var(--space-md);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.assignBtn {
+  background: var(--success-color);
+  color: var(--text-inverse);
+}
+
+.assignBtn:hover:not(:disabled) {
+  box-shadow: 0 8px 20px var(--success-glow);
+  transform: translateY(-2px);
+}
+
+.deductBtn {
+  background: var(--warning-color);
+  color: var(--text-inverse);
+}
+
+.deductBtn:hover:not(:disabled) {
+  box-shadow: 0 8px 20px var(--warning-glow);
+  transform: translateY(-2px);
+}
+
+.assignBtn:disabled, .deductBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.resetBtn {
+  background: transparent;
+  border: 1px solid var(--border-medium);
+  color: var(--text-secondary);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  width: 100%;
+}
+
+.resetBtn:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .searchRow { flex-direction: column; }
+  .customerCard { flex-direction: column; gap: var(--space-lg); text-align: center; }
+  .formRow { flex-direction: column; }
+}

@@ -78,7 +78,7 @@ public class ShiftsController : ControllerBase
                 Data = shift
             });
         }
-        catch (UnauthorizedException ex)
+        catch (UnauthorizedException)
         {
             return Forbid();
         }
@@ -235,7 +235,7 @@ public class ShiftsController : ControllerBase
         {
             return NotFound(new ApiResponse<object> { Success = false, Message = ex.Message });
         }
-        catch (UnauthorizedException ex)
+        catch (UnauthorizedException)
         {
             return Forbid();
         }
@@ -274,7 +274,7 @@ public class ShiftsController : ControllerBase
         {
             return NotFound(new ApiResponse<object> { Success = false, Message = ex.Message });
         }
-        catch (UnauthorizedException ex)
+        catch (UnauthorizedException)
         {
             return Forbid();
         }

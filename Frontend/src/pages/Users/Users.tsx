@@ -1,9 +1,12 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { userService, siteService } from '../../services';
+import { companyService } from '../../services/company.service';
+import type { Company } from '../../services/company.service';
 import { User, Site } from '../../types';
 import { USER_ROLES, USER_ROLE_LABELS, DEFAULT_PAGE_SIZE } from '../../constants';
 import { usePagination } from '../../hooks';
+import { toast } from '../../components/Toast';
 import styles from './Users.module.css';
 
 export const Users: React.FC = () => {
@@ -14,6 +17,7 @@ export const Users: React.FC = () => {
   const [showModal, setShowModal] = useState(false);
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [sites, setSites] = useState<Site[]>([]);
+  const [companies, setCompanies] = useState<Company[]>([]);
 
   // Use pagination custom hook
   const { page, totalPages, setTotalPages, resetPage, nextPage, previousPage, isFirstPage, isLastPage, hasMultiplePages } = usePagination();
@@ -22,6 +26,7 @@ export const Users: React.FC = () => {
   const [roleFilter, setRoleFilter] = useState<number | ''>('');
   const [activeFilter, setActiveFilter] = useState<boolean | ''>('');
   const [siteFilter, setSiteFilter] = useState<number | ''>('');
+  const [companyFilter, setCompanyFilter] = useState<number | ''>('');
   const [searchTerm, setSearchTerm] = useState('');
 
   // Form state
@@ -48,6 +53,8 @@ export const Users: React.FC = () => {
         role?: number;
         active?: boolean;
         search?: string;
+        siteId?: number;
+        companyId?: number;
       } = { page, pageSize: DEFAULT_PAGE_SIZE.USERS };
 
       if (roleFilter !== '') {
@@ -66,33 +73,56 @@ export const Users: React.FC = () => {
         filter.siteId = siteFilter;
       }
 
+      if (companyFilter !== '') {
+        filter.companyId = companyFilter;
+      }
+
       const response = await userService.getUsers(filter);
       setUsers(response.data);
       setTotalPages(response.totalPages);
-    } catch (err: any) {
-      setError(err.message || 'Errore nel caricamento degli utenti');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Errore nel caricamento degli utenti';
+      setError(message);
     } finally {
       setLoading(false);
     }
-  }, [page, roleFilter, activeFilter, siteFilter, searchTerm, setTotalPages]);
+  }, [page, roleFilter, activeFilter, siteFilter, companyFilter, searchTerm, setTotalPages]);
 
   useEffect(() => {
     loadUsers();
   }, [loadUsers]);
 
-  // Carica lista sedi disponibili
-  const loadSites = useCallback(async () => {
+  const isSuperAdmin = currentUser?.role === USER_ROLES.SUPER_ADMIN;
+
+  // Carica lista aziende (solo SuperAdmin)
+  useEffect(() => {
+    if (!isSuperAdmin) return;
+    const loadCompanies = async () => {
+      try {
+        const response = await companyService.getCompanies({ pageSize: 100 });
+        setCompanies(response.data);
+      } catch (err: unknown) {
+        console.error('Errore nel caricamento aziende:', err);
+      }
+    };
+    loadCompanies();
+  }, [isSuperAdmin]);
+
+  // Carica lista sedi disponibili (in base alla company selezionata per SuperAdmin)
+  const loadSites = useCallback(async (cId?: number) => {
     try {
+      const targetCompanyId = cId ?? currentUser?.companyId;
+      if (!targetCompanyId && !isSuperAdmin) return;
       const response = await siteService.getSites({
-        companyId: currentUser?.companyId,
+        companyId: targetCompanyId,
         isActive: true,
         pageSize: 100,
       });
       setSites(response.data);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Errore nel caricamento delle sedi:', err);
     }
-  }, [currentUser?.companyId]);
+  }, [currentUser?.companyId, isSuperAdmin]);
 
   useEffect(() => {
     loadSites();
@@ -180,17 +210,18 @@ export const Users: React.FC = () => {
           }
 
           await userService.updateUser(editingUser.id, payload);
-          alert('Utente aggiornato con successo!');
+          toast.success('Utente aggiornato con successo!');
         } else {
           // Create new user
           await userService.createUser(formData);
-          alert('Utente creato con successo!');
+          toast.success('Utente creato con successo!');
         }
 
         setShowModal(false);
         loadUsers();
-      } catch (err: any) {
-        setError(err.message || "Errore nel salvataggio dell'utente");
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : "Errore nel salvataggio dell'utente";
+        setError(message);
       }
     },
     [editingUser, formData, loadUsers]
@@ -205,10 +236,11 @@ export const Users: React.FC = () => {
 
       try {
         await userService.deactivateUser(id);
-        alert('Utente disattivato con successo');
+        toast.success('Utente disattivato con successo');
         loadUsers();
-      } catch (err: any) {
-        alert(err.message || "Errore nella disattivazione dell'utente");
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : "Errore nella disattivazione dell'utente";
+        toast.error(message);
       }
     },
     [loadUsers]
@@ -255,9 +287,9 @@ export const Users: React.FC = () => {
   return (
     <div className={styles.users}>
       <div className={styles.header}>
-        <h1>👥 Gestione Utenti</h1>
+        <h1>Gestione Utenti</h1>
         <button className={styles.createButton} onClick={openCreateModal}>
-          ➕ Nuovo Utente
+          + Nuovo Utente
         </button>
       </div>
 
@@ -271,7 +303,7 @@ export const Users: React.FC = () => {
             className={styles.searchInput}
           />
           <button type="submit" className={styles.searchButton}>
-            🔍 Cerca
+            Cerca
           </button>
         </form>
 
@@ -304,6 +336,29 @@ export const Users: React.FC = () => {
             <option value="false">Disattivati</option>
           </select>
         </div>
+
+        {isSuperAdmin && (
+          <div className={styles.filterGroup}>
+            <label htmlFor="company">Azienda:</label>
+            <select
+              id="company"
+              value={companyFilter}
+              onChange={(e) => {
+                const val = e.target.value === '' ? '' : parseInt(e.target.value);
+                setCompanyFilter(val);
+                setSiteFilter('');
+                resetPage();
+                if (val !== '') loadSites(val as number);
+              }}
+              className={styles.select}
+            >
+              <option value="">Tutte le aziende</option>
+              {companies.map((c) => (
+                <option key={c.id} value={c.id}>{c.name}</option>
+              ))}
+            </select>
+          </div>
+        )}
 
         <div className={styles.filterGroup}>
           <label htmlFor="site">Sede:</label>
@@ -525,6 +580,30 @@ export const Users: React.FC = () => {
                   </select>
                 </div>
               </div>
+
+              {/* Campo Azienda - per SuperAdmin */}
+              {isSuperAdmin && formData.role !== USER_ROLES.SUPER_ADMIN && (
+                <div className={styles.formGroup}>
+                  <label htmlFor="companyId">Azienda *</label>
+                  <select
+                    id="companyId"
+                    value={formData.companyId || ''}
+                    onChange={(e) => {
+                      const cId = e.target.value ? parseInt(e.target.value) : undefined;
+                      handleFormChange('companyId', cId);
+                      handleFormChange('siteId', undefined);
+                      if (cId) loadSites(cId);
+                    }}
+                    className={styles.select}
+                    required
+                  >
+                    <option value="">-- Seleziona Azienda --</option>
+                    {companies.map((c) => (
+                      <option key={c.id} value={c.id}>{c.name}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               {/* Campo Sede - obbligatorio per Manager/Employee */}
               {(formData.role === USER_ROLES.MANAGER || formData.role === USER_ROLES.EMPLOYEE) && (

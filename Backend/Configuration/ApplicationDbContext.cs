@@ -27,6 +27,13 @@ public class ApplicationDbContext : DbContext
     public DbSet<SiteStatusHistory> SiteStatusHistories { get; set; } = null!;
     public DbSet<TimeEntry> TimeEntries { get; set; } = null!;
 
+    // Loyalty / Fedelta'
+    public DbSet<Customer> Customers { get; set; } = null!;
+    public DbSet<CustomerLoyalty> CustomerLoyalties { get; set; } = null!;
+    public DbSet<PointsTransaction> PointsTransactions { get; set; } = null!;
+    public DbSet<Prize> Prizes { get; set; } = null!;
+    public DbSet<PrizeRedemption> PrizeRedemptions { get; set; } = null!;
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -330,6 +337,116 @@ public class ApplicationDbContext : DbContext
             entity.HasOne(e => e.ManualEntryByUser)
                 .WithMany()
                 .HasForeignKey(e => e.ManualEntryByUserId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        // === LOYALTY SYSTEM ===
+
+        // Configurazione Company - TenantCode unique index
+        modelBuilder.Entity<Company>(entity =>
+        {
+            entity.HasIndex(e => e.TenantCode).IsUnique();
+        });
+
+        // Configurazione Customer
+        modelBuilder.Entity<Customer>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.HasIndex(e => e.Email).IsUnique();
+        });
+
+        // Configurazione CustomerLoyalty
+        modelBuilder.Entity<CustomerLoyalty>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+
+            // Un cliente puo' avere una sola tessera per azienda
+            entity.HasIndex(e => new { e.CustomerId, e.CompanyId }).IsUnique();
+            entity.HasIndex(e => new { e.CompanyId, e.LoyaltyCode }).IsUnique();
+
+            entity.HasOne(e => e.Customer)
+                .WithMany(c => c.LoyaltyCards)
+                .HasForeignKey(e => e.CustomerId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(e => e.Company)
+                .WithMany()
+                .HasForeignKey(e => e.CompanyId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // Configurazione PointsTransaction
+        modelBuilder.Entity<PointsTransaction>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+
+            entity.HasIndex(e => e.CustomerLoyaltyId);
+            entity.HasIndex(e => e.CreatedAt);
+
+            entity.Property(e => e.Type).HasConversion<string>();
+
+            entity.HasOne(e => e.CustomerLoyalty)
+                .WithMany(cl => cl.Transactions)
+                .HasForeignKey(e => e.CustomerLoyaltyId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(e => e.Site)
+                .WithMany()
+                .HasForeignKey(e => e.SiteId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasOne(e => e.ProcessedByUser)
+                .WithMany()
+                .HasForeignKey(e => e.ProcessedByUserId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasOne(e => e.PrizeRedemption)
+                .WithOne(pr => pr.Transaction)
+                .HasForeignKey<PointsTransaction>(e => e.PrizeRedemptionId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        // Configurazione Prize
+        modelBuilder.Entity<Prize>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+
+            entity.HasIndex(e => new { e.CompanyId, e.IsActive });
+
+            entity.HasOne(e => e.Company)
+                .WithMany()
+                .HasForeignKey(e => e.CompanyId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // Configurazione PrizeRedemption
+        modelBuilder.Entity<PrizeRedemption>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+
+            entity.HasIndex(e => e.CustomerLoyaltyId);
+            entity.HasIndex(e => e.CreatedAt);
+
+            entity.Property(e => e.Status).HasConversion<string>();
+
+            entity.HasOne(e => e.CustomerLoyalty)
+                .WithMany(cl => cl.Redemptions)
+                .HasForeignKey(e => e.CustomerLoyaltyId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(e => e.Prize)
+                .WithMany(p => p.Redemptions)
+                .HasForeignKey(e => e.PrizeId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.Site)
+                .WithMany()
+                .HasForeignKey(e => e.SiteId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasOne(e => e.ProcessedByUser)
+                .WithMany()
+                .HasForeignKey(e => e.ProcessedByUserId)
                 .OnDelete(DeleteBehavior.SetNull);
         });
     }

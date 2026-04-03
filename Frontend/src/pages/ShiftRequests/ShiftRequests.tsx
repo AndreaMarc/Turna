@@ -5,6 +5,7 @@ import { ShiftRequest, Shift } from '../../types';
 import { ShiftRequestCard } from '../../components/ShiftRequestCard';
 import { REQUEST_TYPES, REQUEST_STATUSES, REQUEST_TYPE_LABELS, REQUEST_STATUS_LABELS, DEFAULT_PAGE_SIZE } from '../../constants';
 import { usePagination } from '../../hooks';
+import { toast } from '../../components/Toast';
 import styles from './ShiftRequests.module.css';
 
 export const ShiftRequests: React.FC = () => {
@@ -71,8 +72,9 @@ export const ShiftRequests: React.FC = () => {
       const response = await shiftRequestService.getShiftRequests(filter);
       setRequests(response.data);
       setTotalPages(response.totalPages);
-    } catch (err: any) {
-      setError(err.message || 'Errore nel caricamento delle richieste');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Errore nel caricamento delle richieste';
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -104,7 +106,7 @@ export const ShiftRequests: React.FC = () => {
       });
 
       setAvailableShifts(futureShifts);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Errore nel caricamento dei turni:', err);
     } finally {
       setLoadingShifts(false);
@@ -156,12 +158,13 @@ export const ShiftRequests: React.FC = () => {
         }
 
         await shiftRequestService.createShiftRequest(payload);
-        alert('Richiesta creata con successo!');
+        toast.success('Richiesta creata con successo!');
         setShowCreateForm(false);
         setFormData(initialFormData);
         loadRequests();
-      } catch (err: any) {
-        setError(err.message || 'Errore nella creazione della richiesta');
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Errore nella creazione della richiesta';
+        setError(message);
       }
     },
     [formData, initialFormData, loadRequests]
@@ -178,10 +181,11 @@ export const ShiftRequests: React.FC = () => {
           approved: true,
           rejectionReason: notes || undefined,
         });
-        alert('Richiesta approvata con successo!');
+        toast.success('Richiesta approvata con successo!');
         loadRequests();
-      } catch (err: any) {
-        alert(err.message || "Errore nell'approvazione della richiesta");
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : "Errore nell'approvazione della richiesta";
+        toast.error(message);
       }
     },
     [loadRequests]
@@ -198,10 +202,11 @@ export const ShiftRequests: React.FC = () => {
           approved: false,
           rejectionReason: notes || undefined,
         });
-        alert('Richiesta rifiutata');
+        toast.success('Richiesta rifiutata');
         loadRequests();
-      } catch (err: any) {
-        alert(err.message || 'Errore nel rifiuto della richiesta');
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Errore nel rifiuto della richiesta';
+        toast.error(message);
       }
     },
     [loadRequests]
@@ -216,10 +221,11 @@ export const ShiftRequests: React.FC = () => {
 
       try {
         await shiftRequestService.cancelShiftRequest(id);
-        alert('Richiesta cancellata con successo');
+        toast.success('Richiesta cancellata con successo');
         loadRequests();
-      } catch (err: any) {
-        alert(err.message || 'Errore nella cancellazione della richiesta');
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Errore nella cancellazione della richiesta';
+        toast.error(message);
       }
     },
     [loadRequests]
@@ -346,7 +352,7 @@ export const ShiftRequests: React.FC = () => {
 
                       return (
                         <option key={shift.id} value={shift.id}>
-                          {dateStr} • {startTime} - {endTime} • {shift.roleName || 'Nessun ruolo'}
+                          {dateStr} • {startTime} - {endTime} • {shift.role || 'Nessun ruolo'}
                         </option>
                       );
                     })}

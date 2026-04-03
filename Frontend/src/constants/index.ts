@@ -76,6 +76,7 @@ export const DEFAULT_PAGE_SIZE = {
   REQUESTS: 10,
   USERS: 20,
   SHIFTS: 1000,
+  SITES: 20,
 } as const;
 
 // Request Type Badge Info

@@ -1,0 +1,60 @@
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  min-height: 100vh;
+}
+
+.header { margin-bottom: 1.5rem; }
+.back { background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer; padding: 0; margin-bottom: 0.75rem; display: block; font-size: 0.9rem; }
+.header h1 { font-size: 1.5rem; font-weight: 700; }
+.balance { color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.25rem; }
+.loading, .empty { text-align: center; color: var(--text-muted); padding: 3rem 1rem; }
+
+.list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.txRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.txInfo { display: flex; flex-direction: column; gap: 0.2rem; flex: 1; min-width: 0; }
+.txDesc { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.txMeta { font-size: 0.75rem; color: var(--text-muted); }
+
+.txPoints {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.positive { color: var(--success); }
+.negative { color: var(--danger); }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 0;
+}
+
+.pagination button {
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.pagination button:disabled { opacity: 0.3; cursor: not-allowed; }
+.pagination span { color: var(--text-secondary); font-size: 0.85rem; }

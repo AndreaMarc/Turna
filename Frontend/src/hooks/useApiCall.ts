@@ -25,10 +25,10 @@ export const useApiCall = <T = any>() => {
         const result = await apiCall();
         options?.onSuccess?.(result);
         return result;
-      } catch (err: any) {
-        const errorMessage = err.message || 'Si è verificato un errore';
-        setError(errorMessage);
-        options?.onError?.(err);
+      } catch (err: unknown) {
+        const error = err instanceof Error ? err : new Error('Si è verificato un errore');
+        setError(error.message);
+        options?.onError?.(error);
         return undefined;
       } finally {
         setLoading(false);

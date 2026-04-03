@@ -13,12 +13,17 @@ import { Sites } from './pages/Sites/Sites';
 import { Calendar } from './pages/Calendar';
 import { EmergencyReports } from './pages/EmergencyReports';
 import { SitesOverview } from './pages/SitesOverview';
+import { Loyalty } from './pages/Loyalty/Loyalty';
+import { Companies } from './pages/Companies/Companies';
+import { PrizeManagement } from './pages/PrizeManagement/PrizeManagement';
+import { ToastContainer } from './components/Toast';
 import './styles/index.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
       <AuthProvider>
+        <ToastContainer />
         <Routes>
           {/* Public routes */}
           <Route path="/login" element={<Login />} />
@@ -107,6 +112,39 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
               <PrivateRoute requiredRoles={['0', '1', '2']}>
                 <Layout>
                   <SitesOverview />
+                </Layout>
+              </PrivateRoute>
+            }
+          />
+
+          <Route
+            path="/companies"
+            element={
+              <PrivateRoute requiredRoles={['0']}>
+                <Layout>
+                  <Companies />
+                </Layout>
+              </PrivateRoute>
+            }
+          />
+
+          <Route
+            path="/prize-management"
+            element={
+              <PrivateRoute requiredRoles={['0', '1']}>
+                <Layout>
+                  <PrizeManagement />
+                </Layout>
+              </PrivateRoute>
+            }
+          />
+
+          <Route
+            path="/loyalty"
+            element={
+              <PrivateRoute>
+                <Layout>
+                  <Loyalty />
                 </Layout>
               </PrivateRoute>
             }
